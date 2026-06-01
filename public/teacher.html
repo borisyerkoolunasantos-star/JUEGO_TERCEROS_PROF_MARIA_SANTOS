@@ -1,0 +1,12 @@
+
+<!DOCTYPE html><html><body>
+<h1>Panel Docente</h1>
+<ul id="list"></ul>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io();
+socket.on('updateStudents',s=>{
+document.getElementById('list').innerHTML=s.map(x=>`<li>${x.name}</li>`).join('');
+});
+</script>
+</body></html>
